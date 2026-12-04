@@ -1,0 +1,131 @@
+/* fastMklink — Tailwind CSS 4 + daisyUI 5 入口 */
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark, custom;
+}
+
+/* 白天方案：定制内置 light 主题（4 色基础：背景/面板/文字/强调） */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+
+  --color-base-100: #f4f7fb;
+  --color-base-200: #ffffff;
+  --color-base-300: #dbe4f0;
+  --color-base-content: #1e293b;
+  --color-primary: #2563eb;
+  --color-primary-content: #ffffff;
+  --color-secondary: #0f766e;
+  --color-secondary-content: #ffffff;
+  --color-accent: #7c3aed;
+  --color-accent-content: #ffffff;
+  --color-neutral: #334155;
+  --color-neutral-content: #f8fafc;
+  --color-info: #0284c7;
+  --color-info-content: #ffffff;
+  --color-success: #059669;
+  --color-success-content: #ffffff;
+  --color-warning: #d97706;
+  --color-warning-content: #451a03;
+  --color-error: #dc2626;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* 黑夜方案：定制内置 dark 主题 */
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: #0f172a;
+  --color-base-200: #172033;
+  --color-base-300: #26334d;
+  --color-base-content: #e2e8f0;
+  --color-primary: #60a5fa;
+  --color-primary-content: #0b1220;
+  --color-secondary: #2dd4bf;
+  --color-secondary-content: #042f2a;
+  --color-accent: #a78bfa;
+  --color-accent-content: #1e1240;
+  --color-neutral: #334155;
+  --color-neutral-content: #e2e8f0;
+  --color-info: #38bdf8;
+  --color-info-content: #082f49;
+  --color-success: #34d399;
+  --color-success-content: #022c22;
+  --color-warning: #fbbf24;
+  --color-warning-content: #451a03;
+  --color-error: #f87171;
+  --color-error-content: #450a0a;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* 自定义方案：JS 只覆盖 4 个基础色派生的变量，这里提供完整回退值 */
+@plugin "daisyui/theme" {
+  name: "custom";
+  color-scheme: light;
+
+  --color-base-100: #f4f7fb;
+  --color-base-200: #ffffff;
+  --color-base-300: #dbe4f0;
+  --color-base-content: #1e293b;
+  --color-primary: #2563eb;
+  --color-primary-content: #ffffff;
+  --color-secondary: #0f766e;
+  --color-secondary-content: #ffffff;
+  --color-accent: #7c3aed;
+  --color-accent-content: #ffffff;
+  --color-neutral: #334155;
+  --color-neutral-content: #f8fafc;
+  --color-info: #0284c7;
+  --color-info-content: #ffffff;
+  --color-success: #059669;
+  --color-success-content: #ffffff;
+  --color-warning: #d97706;
+  --color-warning-content: #451a03;
+  --color-error: #dc2626;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* ----- 应用级基础样式（Wails 拖拽与选区） ---------------------------------- */
+body {
+  --wails-draggable: drag;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+button, input, select, a, .card, .toast, .join, .list, .collapse, [data-file-drop-target] {
+  --wails-draggable: no-drag;
+}
+
+input, textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
