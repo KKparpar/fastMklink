@@ -1,0 +1,34 @@
+# --- Wails / 构建产物 ---
+.task
+.wails
+bin
+build/bin
+*.syso
+changeme.exe
+*.exe
+
+# --- 前端 ---
+frontend/node_modules
+frontend/dist
+frontend/.vite
+npm-debug.log*
+yarn-error.log*
+
+# --- Go ---
+*.test
+*.out
+coverage.*
+vendor/
+
+# --- IDE / 编辑器 ---
+.idea
+.vscode
+*.iml
+
+# --- 操作系统 ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- WorkBuddy 会话数据（含开发日志，不随仓库分发）---
+.workbuddy
